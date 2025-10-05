@@ -1,4 +1,4 @@
-836f5e135cf7b2c6a4b76a62b7d85c89 *DESCRIPTION
+7ae07f8f5ff138ed4b1fd1e115567cad *DESCRIPTION
 5a5fd3566d6443f54373ba99e46fb5d4 *NAMESPACE
 0fede263bd259f8b2ce047c58bc6925a *R/MM_wrapper.R
 505734aff867da2eeae887f282103639 *R/RcppExports.R
@@ -10,7 +10,7 @@ f36a72229e26fff5e606123f1a434a48 *R/gof.bigergm.R
 a4b048183964b2c1dffa00aaf42f0ba6 *R/helper.R
 cfcb456c8820f3d28b6bc9e91c1e1ac2 *R/preprocess.R
 b226174f53b30e07e035e1a3bb2ec152 *R/simulate_bigergm.R
-e33e0c4025c7d1ce319350f7675858ef *build/vignette.rds
+71cc8fcfab7f3b73b414f2081d0c2a22 *build/vignette.rds
 f22236de121868f53f88b92b9c7af6fd *data/bali.RData
 05691cdcea95eaeb4f9b33b398143864 *data/bunt.RData
 908f2ad3004964c03aa141595564c4b2 *data/kapferer.RData
@@ -26,7 +26,7 @@ c5921fb6a78a2b9cf744b8790c6ba407 *inst/python/infomap_R/__init__.py
 5934e6ae8c2264bcc625b8363781aace *inst/python/infomap_R/infomap_py.py
 6215f6ba69f75a50aa690a8441e388ff *man/ari.Rd
 964134b2032ae7401f755677c2a83f45 *man/bali.Rd
-1c454f6f264aebf76d61c97ab7b3edd2 *man/bigergm.Rd
+60b64f046729b4ec05e753ca2f13cea8 *man/bigergm.Rd
 975e1fa8031d345f9a56aa6352bc8d7e *man/bunt.Rd
 82495d7156cdd84483c6950457ae631c *man/est_between.Rd
 abc59bb9ad6ae40fc9b54c598fe51a3e *man/est_within.Rd
@@ -51,7 +51,7 @@ ca45bf17ee033d8d38482450289e9ec8 *man/toyNet.Rd
 8cf0daf4019353f9518b0fddee8a4d1d *src/create_feature_matrix.cpp
 6faf4854dfd5e1716ef33bddeb1f5b1f *src/helper.h
 38da363e603a63d80c8711bd3352bd05 *src/helper_function.cpp
-b555f28e1ae49658bc7b6343b5a2682a *src/run_MM_algorithm.cpp
+a32f39d45da3ad2b311940e9744a6038 *src/run_MM_algorithm.cpp
 b97e1acf604ea7b6f0aa1eb3d61c6100 *src/simulate_between_network.cpp
 0a972731ec5e7b0b72373d778465f46e *tests/testthat.R
 4d9202160fb7fcbf061e730e64508a19 *tests/testthat/initialized_cluster_data_by_infomap.clu
@@ -80,4 +80,4 @@ ccc420936e02f42f7e3478d7b49b6d90 *tests/testthat/test-tolerance-check.R
 b7197dc5bde9049a18eab602f50535ff *tests/testthat/test-vector_for_initialization_method.R
 e435c57b59efc9b08779009858831fdc *tests/testthat/test-within-network-stats.R
 cca85397b18a3bfd511ead99d97105b7 *vignettes/bigergm.Rmd
-a525b81ace12a5970ca51de88c4a0378 *vignettes/bigergm.html
+7f7bf60cfd57d58660e29145c1ab1a27 *vignettes/bigergm.html

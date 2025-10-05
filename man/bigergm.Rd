@@ -99,7 +99,7 @@ If "MLE", then an approximate maximum likelihood estimator is conducted. If "CD"
 
 \item{control_within}{A list of control parameters for the \code{\link[ergm]{ergm}} function used to estimate the parameters of the within model. See \code{\link[ergm]{control.ergm}} for details.}
 
-\item{clustering_with_features}{If \code{TRUE}, clustering is implemented using the discrete covariates specified in the formula.}
+\item{clustering_with_features}{If \code{TRUE}, clustering is implemented using the discrete covariates specified in the formula. At the moment, we only support the \code{nodematch} term and disregard diff = TRUE if provided.}
 
 \item{compute_pi}{If \code{TRUE}, this function keeps track of pi matrices at each MM iteration.
 If the network is large, we strongly recommend to set to be \code{FALSE}.}
