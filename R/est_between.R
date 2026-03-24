@@ -3,6 +3,7 @@
 #' @description
 #' Function to estimate the between-block model by relying on the maximum likelihood estimator. 
 #' 
+#' @importFrom utils packageVersion
 #' @importFrom magrittr %>%
 #' @importFrom RcppArmadillo armadillo_set_seed
 #' @importFrom ergm ergm
@@ -136,7 +137,7 @@ mple_estimator <- function(formula,formula_full, value, control, n_dependent){
   res$null.lik <- logLik(glm_fit_null)
   res$estimate <- "MPLE"
   res$control <- control
-  res$ergm_version <- as.package_version("4.6.0")
+  res$ergm_version <- packageVersion("ergm")
   res$formula <- formula_full
   res$info <- list(terms_dind = FALSE, space_dind = TRUE, n_info_dyads = sum(tmp$weight), obs = FALSE,valued = FALSE, MPLE_is_MLE = n_dependent>0)
   res$etamap$offsettheta <- rep(FALSE,length(res$coefficients))

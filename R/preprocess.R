@@ -35,7 +35,7 @@ get_features <- function(network, formula) {
                                      function(x) stringr::str_extract(x$coef.names, "(?<=nodematch\\.)[^.]+")))
     list_var_names <- unique(list_var_names)
     list_var <-
-      foreach(i = 1:length(list_var_names)) %do% {
+      foreach(i = seq_along(list_var_names)) %do% {
         feature <- network::get.vertex.attribute(x = network, list_var_names[i])
         return(feature)
       }
@@ -47,7 +47,7 @@ get_features <- function(network, formula) {
     names(node_data)[-c(1,2)] <-  list_var_names
     # Create a list of sparse feature adjacency matrices
     list_sparse_feature_adjmat <-
-      foreach(i = 1:length(list_var)) %do% {
+      foreach(i = seq_along(list_var)) %do% {
         if (is.numeric(list_var[[i]])) {
           output <- get_sparse_feature_adjmat_fast(list_var[[i]])
         } else {
@@ -62,7 +62,7 @@ get_features <- function(network, formula) {
     return(list(list_sparse_feature_adjmat = list_sparse_feature_adjmat,
                 node_data = node_data))
   }else{
-    return(list(node_data = data.frame("vertex.names" = network %v% "vertex.names",
+    return(list(node_data = data.frame("vertex.names" = as.integer(network %v% "vertex.names"),
                                            "block" = network %v% "block")))
   }
  

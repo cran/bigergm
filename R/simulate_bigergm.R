@@ -68,7 +68,7 @@ simulate_bigergm <- function(formula,
   list_info <- list(...)
   # For the entire simulation process the vertex.names are changed to be integers running from 1 to n 
   old_vertex_names <- network::network.vertex.names(network)
-  network::network.vertex.names(network) <- 1:length(old_vertex_names)
+  network::network.vertex.names(network) <- seq_along(old_vertex_names)
   
   
   if(NA %in% get.vertex.attribute(network,attrname = "block")){
@@ -182,9 +182,9 @@ simulate_bigergm <- function(formula,
   #   }
   # }
   
-  if((nsim>1)& (output == "edgelist")){
+  if((nsim > 1) && (output == "edgelist")){
     # Shorten if number of effective samples is smaller than nsim
-    edgelist_between$output <- edgelist_between$output[1:length(edgelist_within)]
+    edgelist_between$output <- edgelist_between$output[seq_along(edgelist_within)]
   }
   if (output %in% c('network', 'edgelist')) {
     if (nsim == 1) {
@@ -194,6 +194,9 @@ simulate_bigergm <- function(formula,
         simulation_output <- edgelist
       } else {
         # Create a final network
+        directed_attr <- attr(edgelist, "directed")
+        edgelist <- matrix(as.integer(edgelist), ncol = 2)
+        attr(edgelist, "directed") <- directed_attr
         simulation_output <- generate_network_for_output(edgelist = edgelist, 
                                                          sorted_dataframe = edgelist_between$node_data, 
                                                          old_vertex_names)
@@ -216,6 +219,9 @@ simulate_bigergm <- function(formula,
       } else {
         # browser()
         fn_final_network <- function(edgelist) {
+          directed_attr <- attr(edgelist, "directed")
+          edgelist <- matrix(as.integer(edgelist), ncol = 2)
+          attr(edgelist, "directed") <- directed_attr
           return(generate_network_for_output(edgelist = edgelist, 
                                              sorted_dataframe = edgelist_between$node_data,old_vertex_names = old_vertex_names))
         }
@@ -365,14 +371,14 @@ draw_within_block_connection <- function(seed_network,
   )
   
   # Cut out empty networks (we might have to change this at some point)
-  if((nsim>1)& (output == "edgelist")){
+  if((nsim > 1) && (output == "edgelist")){
     within_conn <- within_conn[unlist(lapply(within_conn, function(x) !is.null(dim(x))))]  
   }
 
   
   if(nsim>1){
     # Match the vertex.names of the seed network to the blocked network
-    matching_tmp <- match(seed_network_blocked%v% "vertex.names", 1:length(seed_network_blocked%v% "vertex.names"))
+    matching_tmp <- match(seed_network_blocked%v% "vertex.names", seq_along(seed_network_blocked%v% "vertex.names"))
     if (output == "edgelist") {
       within_conn <- lapply(within_conn, function(x) {
         x$.head <- matching_tmp[x$.head]
@@ -383,7 +389,7 @@ draw_within_block_connection <- function(seed_network,
     }
     } else {
     # Match the vertex.names of the seed network to the blocked network
-    matching_tmp <- match(seed_network_blocked%v% "vertex.names", 1:length(seed_network_blocked%v% "vertex.names"))
+    matching_tmp <- match(seed_network_blocked%v% "vertex.names", seq_along(seed_network_blocked%v% "vertex.names"))
     if (output == "edgelist") {
       within_conn$.head <- matching_tmp[within_conn$.head]
       within_conn$.tail <- matching_tmp[within_conn$.tail]
@@ -570,18 +576,24 @@ combine_within_between_edges <- function(edgelist_within, edgelist_between, use_
 generate_network_for_output <- function(sorted_dataframe, 
                                         edgelist, old_vertex_names) {
   directed <- attr(edgelist, "directed")
+  if (is.null(directed)) {
+    directed <- FALSE
+  }
   # Initialize a network object from the edgelist
   if(length(edgelist) == 0){
-    edgelist <- data.frame(tail = 1, head = 2)
-    g <- network::network(edgelist, directed = directed, 
-                          matrix.type = "edgelist", vertex.attr = sorted_dataframe)
-    delete.edges(g,1)
-  } else{
-    g <- network::network(edgelist, directed = directed, 
-                          matrix.type = "edgelist", vertex.attr = sorted_dataframe)
+    g <- network::network.initialize(n = nrow(sorted_dataframe), directed = directed)
+    for (i in names(sorted_dataframe)) {
+      network::set.vertex.attribute(g, i, sorted_dataframe[[i]])
+    }
+  } else {
+    g <- network::network(as.data.frame(edgelist), directed = directed, vertices = sorted_dataframe)
   }
   # Restore the original vertex names
-  g %v% "vertex.names" <- old_vertex_names
+  if(typeof(old_vertex_names) == "integer"){
+    g %v% "vertex.names" <- as.integer(old_vertex_names)
+  } else {
+    g %v% "vertex.names" <- as.character(old_vertex_names)
+  }
   return(g)
 }
 

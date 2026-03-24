@@ -59,6 +59,7 @@ test_that('Estimation with a disk cache stores data in the correct directory', {
   check_files(dir, 0)
 
   # Perform estimation
+  # debugonce(bigergm::est_within)
   bigergm::bigergm(
     object = g_1 ~ edges + nodematch("x"),
     n_blocks =  3,

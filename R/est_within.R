@@ -77,6 +77,13 @@ est_within <-
     varargs <-list(...)
     # %||% extracts the value on the left with a default value if null
     control <- varargs$control %||% ergm::control.ergm()
+    
+    # Handle method aliases
+    method <- toupper(method)
+    if (method == "ML") {
+       method <- "MLE"
+    }
+    
     offset.coef <- varargs$offset.coef %||% NULL
     block <- network %v% "block" 
 

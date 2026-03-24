@@ -218,7 +218,7 @@ get_within_networks <- function(network, block, combined_networks = TRUE){
   block <- as.integer(block)
   is_directed <- network$gal$directed
   old_vertexnames <- network%v% "vertex.names"
-  network%v% "vertex.names" <- 1:length(network%v% "vertex.names")
+  network%v% "vertex.names" <- seq_along(old_vertexnames)
   # Get the edge list and constrain them to be edges where the involved actors are in the same block
   edge_list <- network::as.edgelist(network)
   edge_list <- cbind(edge_list,block[edge_list[,1]],block[edge_list[,2]])
@@ -233,31 +233,41 @@ get_within_networks <- function(network, block, combined_networks = TRUE){
     data_attribute <- cbind(data_attribute, get.vertex.attribute(network, attributes[i]))
     names(data_attribute)[i+2] <- attributes[i]
   }
+  data_attribute$vertex.names <- as.integer(data_attribute$vertex.names)
   if(!combined_networks){
     edge_list <- as.data.frame(edge_list[,c(1,2)])
-    tmp <- as.network(edge_list, vertices = data_attribute, directed = is_directed)
+    tmp <- network::network(edge_list, vertices = data_attribute, directed = is_directed, 
+                            n = nrow(data_attribute), matrix.type = "edgelist")
     tmp%v% "vertex.names" <- old_vertexnames[tmp%v% "vertex.names"]
     return(tmp)
   }  else{
     networks <- list()
     unique_block <- sort(unique(block))
-    for(i in 1:length(unique_block)){
+    for(i in seq_along(unique_block)){
       # cat(i,"\n")
-      tmp_edges <- as.data.frame(matrix(edge_list[edge_list[,3] == unique_block[i],1:2],ncol = 2))
+      tmp_edges <- as.data.frame(matrix(as.integer(edge_list[edge_list[,3] == unique_block[i],1:2]),ncol = 2))
       
       tmp_attributes <- data_attribute[data_attribute$block == unique_block[i],]
       # tmp_edges[,1] <- match(tmp_edges[,1],tmp_attributes$vertex.names)
       # tmp_edges[,2] <- match(tmp_edges[,2],tmp_attributes$vertex.names)
       if(nrow(tmp_edges)>0){
-        tmp <- as.network(tmp_edges, vertices = tmp_attributes, directed = is_directed)
+        # tmp_edges <- as.matrix(tmp_edges)
+        # storage.mode(tmp_edges) <- "integer"
+        
+        if(typeof(tmp_attributes$vertex.names) != "integer"){
+          tmp_attributes$vertex.names <- as.integer(tmp_attributes$vertex.names)
+        }
+        
+        tmp <- network::network(as.data.frame(tmp_edges), vertices = tmp_attributes, directed = is_directed)
         tmp%v% "vertex.names" <- old_vertexnames[tmp%v% "vertex.names"]
         networks[[i]] <- tmp
       } 
       else {
-        tmp <- as.network(data.frame(tmp_attributes$vertex.names[1],
-                                               tmp_attributes$vertex.names[2]),
-                                    vertices = tmp_attributes, directed = is_directed)
-        delete.edges(tmp,eid = 1)
+        # Create an empty network with correct size and attributes
+        tmp <- network::network.initialize(n = nrow(tmp_attributes), directed = is_directed)
+        for (attr_name in names(tmp_attributes)) {
+          network::set.vertex.attribute(tmp, attr_name, tmp_attributes[[attr_name]])
+        }
         tmp%v% "vertex.names" <- old_vertexnames[tmp%v% "vertex.names"]
         networks[[i]] <- tmp
       }
@@ -298,7 +308,8 @@ get_between_networks <- function(network, block){
     data_attribute <- cbind(data_attribute, get.vertex.attribute(network, attributes[i]))
     names(data_attribute)[i+2] <- attributes[i]
   }
-  return(as.network(edge_list, vertices = data_attribute, directed = is_directed))
+  edge_list <- matrix(as.integer(edge_list), ncol = 4)
+  return(network::network(as.data.frame(edge_list[,1:2]), vertices = data_attribute, directed = is_directed))
 }
 
 

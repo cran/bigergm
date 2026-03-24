@@ -254,7 +254,7 @@ bigergm <- function(object,
       }
     } else if (all(stringr::str_detect(initialization, ".clu"))){
       initialized_cluster_data <- readr::read_delim(initialization, delim = " ", skip = 9, col_names = c("node_id", "block", "flow"), col_types = "iid")
-      initialization <- as.numeric(dplyr::arrange(initialized_cluster_data, by_group = .data$node_id)$block)
+      initialization <- as.numeric(dplyr::arrange(initialized_cluster_data, .data$node_id)$block)
       n_blocks <- length(unique(initialization))
     } 
     if (!is.null(blocks)){
